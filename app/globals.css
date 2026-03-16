@@ -1,0 +1,165 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-950: #050b18;
+  --navy-900: #0a1628;
+  --navy-800: #0f1f3d;
+  --navy-700: #162848;
+  --navy-600: #1e3a5f;
+  --emerald: #10b981;
+  --amber: #f59e0b;
+  --rose: #f43f5e;
+  --sky: #38bdf8;
+  --slate-400: #94a3b8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--navy-950);
+  color: #e2e8f0;
+  min-height: 100vh;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--navy-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--navy-600);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--sky);
+}
+
+/* Focus rings */
+:focus-visible {
+  outline: 2px solid var(--sky);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Noise texture overlay */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* Input base styles */
+.input-base {
+  @apply w-full px-4 py-3 rounded-xl border border-navy-700 bg-navy-800 text-slate-100 
+         placeholder-slate-500 transition-all duration-200
+         focus:outline-none focus:border-sky-500 focus:ring-2 focus:ring-sky-500/20;
+}
+
+/* Button variants */
+.btn-primary {
+  @apply px-6 py-3 rounded-xl font-semibold text-sm tracking-wide
+         bg-gradient-to-r from-sky-500 to-sky-400 text-navy-950
+         hover:from-sky-400 hover:to-sky-300
+         active:scale-[0.98] transition-all duration-200
+         disabled:opacity-50 disabled:cursor-not-allowed disabled:active:scale-100;
+}
+
+.btn-secondary {
+  @apply px-4 py-2 rounded-lg font-medium text-sm
+         border border-navy-600 text-slate-300 bg-navy-800/50
+         hover:border-slate-500 hover:text-slate-100 hover:bg-navy-700/50
+         active:scale-[0.98] transition-all duration-200;
+}
+
+.btn-ghost {
+  @apply px-3 py-2 rounded-lg font-medium text-sm
+         text-slate-400 hover:text-slate-200 hover:bg-navy-700/50
+         active:scale-[0.98] transition-all duration-200;
+}
+
+/* Card styles */
+.card {
+  @apply bg-navy-800/80 border border-navy-700/50 rounded-2xl backdrop-blur-sm;
+}
+
+/* Status badge styles */
+.badge-todo {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium
+         bg-slate-700/60 text-slate-300 border border-slate-600/50;
+}
+
+.badge-in-progress {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium
+         bg-amber-500/15 text-amber-400 border border-amber-500/25;
+}
+
+.badge-completed {
+  @apply inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium
+         bg-emerald-500/15 text-emerald-400 border border-emerald-500/25;
+}
+
+/* Loading spinner */
+.spinner {
+  width: 18px;
+  height: 18px;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Grid background pattern */
+.bg-grid {
+  background-image: 
+    linear-gradient(rgba(56, 189, 248, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(56, 189, 248, 0.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* Glow effects */
+.glow-emerald {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.2);
+}
+
+.glow-sky {
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.15);
+}
+
+/* Task card hover */
+.task-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* Modal backdrop */
+.modal-backdrop {
+  animation: fadeIn 0.15s ease-out;
+}
+
+.modal-content {
+  animation: slideUp 0.2s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(20px) scale(0.97); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
